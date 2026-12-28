@@ -1,0 +1,17 @@
+# Render reads this file when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: kinetikick-backend
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # The connection string from Neon. Typed into Render, never into this file.
+      - key: DATABASE_URL
+        sync: false
